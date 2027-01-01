@@ -162,6 +162,7 @@ class CofferedCeilingTest {
                     var flat = new Room(Blocks.STONE.getDefaultState(), state);
                     var original = state.getOutlineShape(flat, LAMP);
                     var fitting = state.getOutlineShape(room, LAMP);
+                    assertTrue(fitting.getBoundingBoxes().size() <= 50, state::toString);
                     boolean attached = !state.contains(PART) || state.get(PART) == Part.SINGLE || state.get(PART) == Part.TOP;
                     boolean bridge = !fixture.pendant() && PictureLightBlock.large(state);
                     double seat = bridge ? CofferedCeilingBlock.rim(n) : CofferedCeilingBlock.deck(n);
